@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><title>Bhishi Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>body{font-family:Arial;background:#FFF7F0;padding:12px}h1{color:#7A2E2E;text-align:center}.top{display:flex;gap:10px;flex-wrap:wrap}.card{flex:1;min-width:140px;background:#fff;padding:14px;border-radius:14px;text-align:center}.green{color:green}.red{color:red}.orange{color:#E67E22}table{width:100%;background:#fff;border-collapse:collapse;margin-top:14px}th{background:#7A2E2E;color:#fff;padding:10px}td{padding:10px;text-align:center}.btn{background:#7A2E2E;color:#fff;padding:7px 12px;border:none;border-radius:8px}input,select{padding:10px;margin:4px;border:1px solid #ddd;border-radius:8px;width:100%}.box{background:#fff;padding:14px;border-radius:14px;margin-top:14px}</style>
+</head><body>
+<h1>Bhishi Dashboard</h1>
+<p style="text-align:center">Chalu Week: <b>{{total_weeks}}</b> | {{ws}} to {{we}} | Members: {{members_count}}</p>
+<div class="top">
+<div class="card">Total Jama<b class="green"><br>Rs {{total_collected}}</b></div>
+<div class="card">Total Pending<b class="red"><br>Rs {{total_pending}}</b></div>
+<div class="card">Loan Baher<b class="orange"><br>Rs {{total_loan}}</b></div>
+<div class="card">Profit (Vyaj)<b class="green"><br>Rs {{total_profit}}</b></div>
+</div>
+<div class="box"><div style="width:260px"><canvas id="pie"></canvas></div><p>Jama: Rs {{total_collected}} | Pending: Rs {{total_pending}} | Loan: Rs {{total_loan}} | Vyaj Pending: Rs {{total_interest_pending}}</p></div>
+<table><tr><th>Nav</th><th>Bhishi</th><th>Bharle</th><th>Pending</th><th>Loan</th><th>Vyaj</th><th>Total Pending</th><th>Settlement</th><th>Pay</th></tr>
+{% for d in data %}<tr><td><b>{{d.name}}</b><br>{{d.mobile}}</td><td>Rs {{d.amount}}</td><td>{{d.paid_weeks}} / {{total_weeks}}</td><td>Rs {{d.pending_bhishi}}</td><td>Rs {{d.loan_amt}}</td><td>Rs {{d.interest_pending}}</td><td><b>Rs {{d.total_pending}}</b></td><td><b>Rs {{d.settlement}}</b></td><td><a href="/pay/{{d.id}}"><button class="btn">Pay Week</button></a></td></tr>{% endfor %}</table>
+<div class="box"><h3>Navin Member</h3><form action="/add_member" method="POST"><input name="name" placeholder="Nav" required><input name="mobile" placeholder="Mobile" required><input name="bhishi_amount" placeholder="500 / 1000" required><button class="btn">Add</button></form></div>
+<div class="box"><h3>Loan De</h3><form action="/add_loan" method="POST"><select name="member_id">{% for d in data %}<option value="{{d.id}}">{{d.name}}</option>{% endfor %}</select><input name="loan_amount" placeholder="10000" required><button class="btn">Loan De</button></form></div>
+<script>new Chart(document.getElementById('pie'),{type:'pie',data:{labels:['Jama',[STRIPPED]
+</body></html>
